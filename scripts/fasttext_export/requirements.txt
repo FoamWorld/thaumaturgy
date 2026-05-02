@@ -1,0 +1,3 @@
+# FastText official Python bindings
+fasttext>=0.9.3
+numpy>=1.26

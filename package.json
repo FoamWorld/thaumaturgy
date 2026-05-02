@@ -1,0 +1,22 @@
+{
+  "name": "thaumaturgy",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev:backend": "tsx backend/src/server.ts",
+    "test:simulate": "tsx backend/src/engine/simulate.spec.ts",
+    "test:validate": "tsx backend/src/engine/validateRequest.spec.ts",
+    "test:api": "tsx backend/src/api.spec.ts",
+    "validate:word-vectors": "tsx backend/src/validate_word_vectors.ts"
+  },
+  "keywords": [],
+  "author": "Rratic",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}

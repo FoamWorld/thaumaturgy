@@ -1,0 +1,11 @@
+# Builds
+dist/
+build/
+
+# Private files
+private/
+resources/
+
+# Dependencies and caches
+node_modules/
+__pycache__/
