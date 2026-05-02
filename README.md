@@ -13,9 +13,16 @@ npm run dev:backend
 ### 训练
 > In the beginning was the Word.
 
-算法的核心是使用词向量。
+算法的核心是训练得到 128 维词向量。运行时可用向量做点积／最近邻等，支持属性行为。
 
-使用的语料来自 [Project Gutenberg](https://www.gutenberg.org/ebooks/subjects/search/?query=occultism).
+使用的语料来自 [Project Gutenberg](https://www.gutenberg.org/ebooks/subjects/search/?query=occultism) 提供的英语纯文本。
+
+训练流水线为：
+1. `prepare_corpus.py` 截取正文区间，做小写与非字母数字切分，合成 `resources/build/corpus.txt`
+2. `run_pipeline.py` 在语料上拟合 gensim FastText，得到 `resources/build/gensim_fasttext.model`
+3. `export_word_vectors.py` 写入 `backend/data/embeddings.w2v`
+
+后端默认从 `backend/data/embeddings.w2v` 载入词向量；可用 `WORD_VECTOR_DATA_DIR` 覆盖所在目录。
 
 ### 后端
 提供的重要 API 如下：
